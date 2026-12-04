@@ -110,7 +110,7 @@ attivaModulo();
   function paint(){var p=a.duration?a.currentTime/a.duration*100:0;bar.style.width=p+'%';dot.style.left=p+'%';ring.style.setProperty('--p',(p*3.6)+'deg');cur.textContent=fmt(a.currentTime);seek.setAttribute('aria-valuenow',Math.round(p));seek.setAttribute('aria-valuetext',fmt(a.currentTime)+(a.duration?' di '+fmt(a.duration):''))}
   function reset(){dur.textContent='--:--';paint()}
   a.src=sel.value;
-  /* Brunelleschi parla: bocca sincronizzata con i tempi di Rhubarb Lip Sync.
+  /* Brunelleschi parla: bocca animata sui tempi dell’audio (formato mouthCues).
      Per qualsiasi audio messo nel player basta il file assets/cues/<nome-audio>.json
      (output JSON di rhubarb, anche compatto [inizio, fine, bocca]); se manca, la bocca resta chiusa. */
   var masc=document.getElementById('vs-mascot'), cues=[], ci=0, raf=0, frame='B', cueCache={};
@@ -140,7 +140,9 @@ attivaModulo();
   loadCues(a.src);
   sel.addEventListener('change',function(){
     var o=sel.options[sel.selectedIndex]; a.pause(); a.src=o.value; reset();
-    name.textContent=o.dataset.name; name.lang=o.dataset.lang; name.dir=o.dataset.dir; var cd=document.getElementById('vs-code'); if(cd) cd.textContent=({zh:'中文'})[o.dataset.lang]||o.dataset.lang.toUpperCase(); a.play();
+    name.textContent=o.dataset.name; name.lang=o.dataset.lang; name.dir=o.dataset.dir;
+    var note=document.getElementById('vs-ai'); if(note){note.textContent=o.dataset.note;note.lang=o.dataset.lang;note.dir=o.dataset.dir;}
+    var cd=document.getElementById('vs-code'); if(cd) cd.textContent=o.dataset.code; a.play();
   });
   play.addEventListener('click',function(){ if(a.paused) a.play(); else a.pause(); });
   a.addEventListener('play',function(){box.classList.add('is-playing');play.setAttribute('aria-label','Pausa')});
