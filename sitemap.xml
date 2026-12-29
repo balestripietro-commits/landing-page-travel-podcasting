@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Elenco delle mappe del sito: a ogni Comune nuovo si aggiunge la sua (/<comune>/sitemap.xml). -->
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://travelpodcasting.it/sitemap-landing.xml</loc></sitemap>
+  <sitemap><loc>https://travelpodcasting.it/vicopisano/sitemap.xml</loc></sitemap>
+  <sitemap><loc>https://travelpodcasting.it/calci/sitemap.xml</loc></sitemap>
+</sitemapindex>
