@@ -114,10 +114,10 @@ attivaModulo();
      Per qualsiasi audio messo nel player basta il file assets/cues/<nome-audio>.json
      (output JSON di rhubarb, anche compatto [inizio, fine, bocca]); se manca, la bocca resta chiusa. */
   var masc=document.getElementById('vs-mascot'), cues=[], ci=0, raf=0, frame='B', cueCache={};
-  var FR={}; 'ABCDEFGHX'.split('').forEach(function(k){FR[k]='assets/brunelleschi/'+k+'.webp'});
+  var FR={}; 'ABCDEFGHX'.split('').forEach(function(k){FR[k]='assets/brunelleschi-3d/'+k+'.webp'});
   function preload(){ if(preload.done) return; preload.done=1; Object.keys(FR).forEach(function(k){var im=new Image(); im.src=FR[k];}); }
   function setFrame(k){ if(!FR[k]) k='B'; if(k===frame||!masc) return; frame=k; masc.src=FR[k]; }
-  function cuePath(src){ var f=(src||'').split('?')[0].split('/').pop(); return f?'assets/cues/'+f.replace(/\.[^.]+$/,'')+'.json':''; }
+  function cuePath(src){ var f=(src||'').split('?')[0].split('/').pop(); return f?'assets/cues/'+f.replace(/\.[^.]+$/,'')+'.json?v=20261229':''; }
   function loadCues(src){
     var path=cuePath(src); cues=[]; ci=0; if(!path) return;
     if(cueCache[path]){ cues=cueCache[path]; return; }
